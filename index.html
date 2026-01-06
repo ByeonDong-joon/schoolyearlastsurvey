@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학년말 설문 - 우리 반 이야기</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="welcome-card">
+            <div class="logo">🎓</div>
+            <h1>우리 반 이야기</h1>
+            <p class="subtitle">학년말 특별 설문</p>
+
+            <div class="role-selection">
+                <button class="role-btn teacher-btn" onclick="goToTeacher()">
+                    <span class="icon">👨‍🏫</span>
+                    <span class="label">선생님 입장</span>
+                </button>
+                <button class="role-btn student-btn" onclick="showStudentInput()">
+                    <span class="icon">🙋</span>
+                    <span class="label">학생 입장</span>
+                </button>
+            </div>
+
+            <div id="studentInputArea" class="student-input-area hidden">
+                <input type="text" id="studentName" placeholder="이름을 입력하세요" maxlength="10">
+                <button class="submit-btn" onclick="goToStudent()">입장하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        function goToTeacher() {
+            window.location.href = 'teacher.html';
+        }
+
+        function showStudentInput() {
+            document.getElementById('studentInputArea').classList.remove('hidden');
+            document.getElementById('studentName').focus();
+        }
+
+        function goToStudent() {
+            const name = document.getElementById('studentName').value.trim();
+            if (name) {
+                sessionStorage.setItem('studentName', name);
+                window.location.href = 'student.html';
+            } else {
+                alert('이름을 입력해주세요!');
+            }
+        }
+
+        // Enter 키로 입장
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('studentName').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') goToStudent();
+            });
+        });
+    </script>
+</body>
+
+</html>

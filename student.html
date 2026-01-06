@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학생용 - 우리 반 이야기</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="student-container">
+            <div class="student-card">
+                <div class="student-header">
+                    <h2>🎓 우리 반 이야기</h2>
+                    <p class="student-name" id="studentNameDisplay">안녕하세요!</p>
+                </div>
+
+                <!-- 대기 화면 -->
+                <div class="waiting-screen" id="waitingScreen">
+                    <div class="icon">⏳</div>
+                    <h3>잠시만 기다려주세요</h3>
+                    <p>선생님이 질문을 시작하면 여기에 표시됩니다</p>
+                </div>
+
+                <!-- 질문 화면 -->
+                <div class="question-screen hidden" id="questionScreen">
+                    <div class="question-display">
+                        <span class="question-number" id="questionNumber">1/21</span>
+                        <h2 class="question-text" id="questionText">질문 내용</h2>
+                    </div>
+
+                    <!-- 객관식 (이름 선택) -->
+                    <div class="choice-grid hidden" id="choiceGrid">
+                        <!-- 선택지 버튼이 동적으로 생성됨 -->
+                    </div>
+
+                    <!-- 점수 선택 -->
+                    <div class="score-selector hidden" id="scoreSelector">
+                        <div class="score-buttons" id="scoreButtons">
+                            <!-- 0~10 버튼이 동적으로 생성됨 -->
+                        </div>
+                    </div>
+
+                    <!-- 텍스트 입력 -->
+                    <div class="text-input-area hidden" id="textInputArea">
+                        <input type="text" id="textInput" placeholder="답변을 입력하세요" maxlength="20">
+                    </div>
+
+                    <!-- 긴 텍스트 입력 (마지막 질문용) -->
+                    <div class="text-input-area hidden" id="longTextInputArea">
+                        <textarea id="longTextInput" placeholder="선생님께 하고 싶은 말을 자유롭게 작성하세요" maxlength="200" rows="4"
+                            style="width:100%; padding:16px; font-size:1rem; border:2px solid #e5e7eb; border-radius:12px; font-family:inherit; resize:none;"></textarea>
+                    </div>
+
+                    <!-- 이유 입력 (필수) -->
+                    <div class="reason-input-area" id="reasonInputArea">
+                        <label
+                            style="display:block; font-size:0.9rem; color:#6b7280; margin-bottom:8px; text-align:left;">✏️
+                            이유를 적어주세요 (필수)</label>
+                        <input type="text" id="reasonInput" placeholder="왜 그렇게 생각했나요?" maxlength="50"
+                            style="width:100%; padding:14px 16px; font-size:1rem; border:2px solid #e5e7eb; border-radius:12px; font-family:inherit; margin-bottom:16px;">
+                    </div>
+
+                    <button class="submit-answer-btn" id="submitBtn" onclick="submitAnswer()">
+                        제출하기
+                    </button>
+                </div>
+
+                <!-- 제출 완료 화면 -->
+                <div class="submitted-screen hidden" id="submittedScreen">
+                    <div class="icon">✅</div>
+                    <h3>제출 완료!</h3>
+                    <p>다음 질문을 기다려주세요</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // 학생 페이지 초기화
+        document.addEventListener('DOMContentLoaded', () => {
+            const studentName = sessionStorage.getItem('studentName');
+            if (!studentName) {
+                window.location.href = 'index.html';
+                return;
+            }
+            initStudentPage(studentName);
+        });
+    </script>
+</body>
+
+</html>
